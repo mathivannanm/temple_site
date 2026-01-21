@@ -1,0 +1,399 @@
+:root {
+    --primary: #166534;
+    --secondary: #FACC15;
+    --background: #eef0f2;
+    --card: #FFF1D6;
+    --text: #14532D;
+    --button-hover: #15803D;
+}
+
+/* ===============================
+   RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--background);
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+
+.td-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;                 /* choose ONE height */
+    background-color: var(--primary); /* or #165c2e */
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 99999;
+}
+
+/* push page content down */
+body {
+    margin: 0;
+    padding-top: 95px;  /* MUST match navbar height */
+}
+
+
+.td-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.td-kovil-name {
+    font-size: 22px;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.td-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.td-welcome,
+.td-username {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+/* HEADER BUTTON */
+.td-header-btn {
+    background: var(--secondary);
+    color: #000;
+    border: none;
+    height: 48px;
+    width: 120px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.td-header-btn:hover {
+    background: #e9c525;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+.td-header-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* LOGO */
+.site-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 4px;
+    border: 3px solid var(--secondary);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-logo:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 18px rgba(250,204,21,0.9);
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.td-container {
+    padding: 40px 24px 60px;
+}
+
+.td-heading {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 700;
+}
+/* ===============================
+   IMAGE CARD SECTION
+================================ */
+.td-image-card-section {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 20px;
+}
+
+/* ===============================
+   CARD BASE
+================================ */
+.td-card {
+    background: #FFF1D6;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 360px;
+    min-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        0 10px 26px rgba(22,101,52,0.80),
+        0 4px 10px rgba(250,204,21,0.66);
+
+    transition: transform 0.3s ease;
+}
+
+.td-card:hover {
+    transform: translateY(-10px);
+}
+
+/* ===============================
+   IMAGE CONTAINER (FIXED)
+================================ */
+.td-card-image {
+    width: 100%;
+    height: 300px;                 /* 🔑 SAME HEIGHT */
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+}
+
+.td-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* 🔑 NO DISTORTION */
+    display: block;
+}
+
+/* ===============================
+   CARD CONTENT
+================================ */
+.td-card-content {
+    padding: 18px 22px;
+    flex-grow: 1;
+}
+
+.td-card-content h3 {
+    font-size: 18px;
+    color: #14532D;
+    margin-bottom: 6px;
+}
+
+.td-card-content p {
+    font-size: 14px;
+    color: #000;
+}
+
+/* ===============================
+   CARD BUTTON
+================================ */
+.td-card-btn {
+    margin: 0 auto 22px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #FACC15;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.td-card-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.td-card-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+    .td-image-card-section {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ===============================
+   LOGO MODAL
+================================ */
+.logo-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.logo-modal-content img {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 6px solid var(--secondary);
+}
+/* ===============================
+   MUSIC CONTROLS – GOLDEN GLOW
+================================ */
+
+.music-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 10000;
+}
+
+/* BUTTON BASE */
+.music-controls button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+
+    /* 🔑 EXPLICIT COLORS (NO VARIABLES) */
+    background: linear-gradient(135deg, #f9c846, #f1a500);
+    color: #143601;
+
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+/* ✨ GOLDEN GLOW ON HOVER */
+.music-controls button:hover {
+    transform: scale(1.15);
+
+    box-shadow:
+        0 0 6px rgba(255, 200, 70, 0.9),
+        0 0 14px rgba(255, 180, 0, 0.8),
+        0 0 28px rgba(255, 160, 0, 0.6);
+
+    filter: brightness(1.1);
+}
+
+/* CLICK EFFECT */
+.music-controls button:active {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 6px rgba(255, 200, 70, 0.6),
+        0 0 14px rgba(255, 180, 0, 0.5);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .music-controls {
+        bottom: 16px;
+        right: 16px;
+        gap: 8px;
+    }
+
+    .music-controls button {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+    .td-image-card-section {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .td-navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 14px;
+        gap: 12px;
+    }
+}
+
+/* =====================================
+   GLOBAL BACK BUTTON
+===================================== */
+.global-back-btn{
+    position:fixed;
+    bottom:22px;
+    left:22px;
+    z-index:9999;
+
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+
+    background:linear-gradient(135deg,#ffd700,#f4b400);
+    color:#155d2d;
+
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.5px;
+
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+/* HOVER EFFECT */
+.global-back-btn:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:
+        0 0 12px rgba(255,215,0,.9),
+        0 10px 24px rgba(0,0,0,.45);
+    background:linear-gradient(135deg,#ffdf40,#ffb800);
+}
+
+/* MOBILE ADJUSTMENT */
+@media(max-width:768px){
+    .global-back-btn{
+        bottom:16px;
+        left:16px;
+        padding:10px 18px;
+        font-size:14px;
+    }
+}

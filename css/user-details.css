@@ -1,0 +1,455 @@
+
+/* ================= NAV BAR ================= */
+.top-bar{
+    background:#1b5e20;
+    padding:24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* LEFT SIDE (LOGO + KOVIL NAME) */
+.td-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+/* LOGO */
+.site-logo{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    object-fit:cover;
+    cursor:pointer;
+    background:#fff;
+
+    transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.site-logo:hover{
+    transform:scale(1.1);
+    box-shadow:
+        0 0 6px rgba(255,215,64,.9),
+        0 0 16px rgba(255,193,7,.8),
+        0 0 28px rgba(255,179,0,.6);
+}
+
+/* KOVIL NAME */
+.td-kovil-name{
+    font-size:25px;
+    font-weight:600;
+    color:#ffd54f;
+    white-space:nowrap;
+}
+
+/* RIGHT SIDE (WELCOME USER) */
+.right{
+    font-size:20px;
+    color:#ffd54f;
+    white-space:nowrap;
+}
+
+.welcome-user{
+    font-size:22px;
+    font-weight:700;
+    color:#ffeb3b;
+    margin-left:4px;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title{
+    text-align:center;
+    color:#1b5e20;
+    margin:30px 0;
+    font-size:28px;
+}
+
+/* ================= TABLE BASE ================= */
+.table-wrapper {
+    width: 95%;
+    margin: 0 auto 40px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf4;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+/* ================= TABLE HEADER ================= */
+thead th {
+    background: #1b5e20;
+    color: #ffeb3b;
+    padding: 14px 10px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* ================= TABLE BODY ================= */
+tbody td {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 17px;
+    color: #333;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+/* ================= ZEBRA STRIPING ================= */
+tbody tr:nth-child(odd) {
+    background: #fff7da; /* light gold */
+}
+
+tbody tr:nth-child(even) {
+    background: #fff1c1; /* slightly darker */
+}
+
+/* ================= ROW HOVER EFFECT ================= */
+tbody tr:hover {
+    background: #ffe082 !important; /* darker hover */
+    transform: scale(1.01);
+    box-shadow:
+        inset 0 0 0 9999px rgba(255, 193, 7, 0.25);
+    cursor: pointer;
+}
+
+/* ================= SMOOTH BORDER LOOK ================= */
+tbody tr:not(:last-child) td {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+    thead th,
+    tbody td {
+        font-size: 13px;
+        padding: 10px 6px;
+    }
+}
+
+
+/* PAGINATION */
+.pagination{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:40px;
+}
+
+.pagination a{
+  padding:8px 14px;
+  border-radius:20px;
+  text-decoration:none;
+  background:#f9c846;
+  color:#143601;
+  font-weight:600;
+}
+
+.pagination a.active{
+  background:#1b5e20;
+  color:#ffd54f;
+}
+
+.pagination a:hover{
+  box-shadow:0 0 10px rgba(255,193,7,.8);
+}
+
+
+/* ================= MUSIC CONTROLS ================= */
+.music-controls{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    display:flex;
+    gap:10px;
+    z-index:10000;
+}
+
+.music-controls button{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#f9c846,#f1a500);
+    color:#143601;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.25);
+
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.music-controls button:hover{
+    transform:scale(1.15);
+    box-shadow:
+        0 0 6px rgba(255,200,70,.9),
+        0 0 14px rgba(255,180,0,.8),
+        0 0 28px rgba(255,160,0,.6);
+    filter:brightness(1.1);
+}
+
+.music-controls button:active{
+    transform:scale(1.05);
+}
+
+/* ================= LOGO MODAL ================= */
+.logo-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(4px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+
+.logo-modal-content{
+    background:#fff;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    animation:zoomIn .35s ease;
+}
+
+.logo-modal-content img{
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 0 18px rgba(255,215,0,.8);
+}
+
+@keyframes zoomIn{
+    from{transform:scale(.6);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+    .td-kovil-name{
+        font-size:18px;
+    }
+
+    .welcome-user{
+        font-size:18px;
+    }
+
+    .info-card{
+        width:90%;
+    }
+
+    .music-controls{
+        bottom:16px;
+        right:16px;
+        gap:8px;
+    }
+
+    .music-controls button{
+        width:48px;
+        height:48px;
+        font-size:20px;
+    }
+}
+
+/* =====================================
+   GLOBAL BACK BUTTON
+===================================== */
+.global-back-btn{
+    position:fixed;
+    bottom:22px;
+    left:22px;
+    z-index:9999;
+
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+
+    background:linear-gradient(135deg,#ffd700,#f4b400);
+    color:#155d2d;
+
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.5px;
+
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+/* HOVER EFFECT */
+.global-back-btn:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:
+        0 0 12px rgba(255,215,0,.9),
+        0 10px 24px rgba(0,0,0,.45);
+    background:linear-gradient(135deg,#ffdf40,#ffb800);
+}
+
+/* MOBILE ADJUSTMENT */
+@media(max-width:768px){
+    .global-back-btn{
+        bottom:16px;
+        left:16px;
+        padding:10px 18px;
+        font-size:14px;
+    }
+}
+
+/* FEEDBACK PREVIEW */
+.feedback-cell{
+    max-width:320px;
+    line-height:1.6;
+    font-size:16px;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+
+/* VIEW BUTTON */
+.view-btn{
+    margin-top:6px;
+    padding:4px 12px;
+    background:#1b5e20;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.view-btn:hover{background:#2e7d32}
+
+/* MODAL */
+.modal-bg{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+.modal-card{
+    background:#fff;
+    color:#222;
+    padding:24px;
+    border-radius:14px;
+    max-width:650px;
+    width:90%;
+    max-height:70vh;
+    overflow:auto;
+    box-shadow:0 25px 50px rgba(0,0,0,.3);
+}
+#feedbackText{
+    white-space:pre-wrap;
+    line-height:1.7;
+    font-size:16px;
+}
+
+/* ================= MOBILE FINAL FIX ================= */
+@media (max-width: 768px){
+
+    /* ---------- NAV BAR ---------- */
+    .top-bar{
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .td-left{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .site-logo{
+        width: 40px;
+        height: 40px;
+    }
+
+    .td-kovil-name{
+        font-size: 16px;
+        white-space: normal;   /* IMPORTANT */
+        line-height: 1.3;
+    }
+
+    .right{
+        font-size: 14px;
+        white-space: normal;   /* IMPORTANT */
+    }
+
+    .welcome-user{
+        font-size: 15px;
+    }
+
+    /* ---------- PAGE TITLE ---------- */
+    .page-title{
+        font-size: 20px;
+        margin: 16px 8px;
+        line-height: 1.4;
+    }
+
+    /* ---------- TABLE ---------- */
+    .table-wrapper{
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table{
+        min-width: 720px;  /* forces horizontal scroll */
+    }
+
+    thead th{
+        font-size: 14px;
+        padding: 10px 6px;
+    }
+
+    tbody td{
+        font-size: 13px;
+        padding: 8px 6px;
+    }
+
+    /* ---------- FEEDBACK COLUMN ---------- */
+    .feedback-cell{
+        max-width: 220px;
+        font-size: 14px;
+    }
+
+    .view-btn{
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    /* ---------- MUSIC BUTTONS ---------- */
+    .music-controls{
+        bottom: 90px;
+        right: 12px;
+        gap: 8px;
+    }
+
+    .music-controls button{
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    /* ---------- BACK BUTTON ---------- */
+    .global-back-btn{
+        bottom: 20px;
+        left: 12px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
